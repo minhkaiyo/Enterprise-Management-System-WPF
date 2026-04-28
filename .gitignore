@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.pcc
+*.ncb
+*.aps
+*.user
+*.bak
+*.orig
+
+# Packages
+packages/
+*.nupkg
+
+# OS
+Thumbs.db
+.DS_Store

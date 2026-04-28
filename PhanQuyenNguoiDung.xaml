@@ -1,0 +1,171 @@
+﻿<Window x:Class="QuanLyGiong_ThucAnChanNuoi.PhanQuyenNguoiDung"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuanLyGiong_ThucAnChanNuoi" xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        mc:Ignorable="d"
+        WindowState="Maximized"
+        Title="PhanQuyenNguoiDung" Height="450" Width="800">
+    <Grid Margin="10">
+        <!-- Tiêu đề -->
+        <TextBlock Text="Quản lý Phân quyền Người dùng"
+                   FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <!-- Layout chính -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Tìm kiếm -->
+                <RowDefinition Height="*"/>
+                <!-- DataGrid -->
+                <RowDefinition Height="Auto"/>
+                <!-- Phân quyền và Buttons -->
+            </Grid.RowDefinitions>
+
+            <!-- Tìm kiếm -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Grid Width="300" Margin="0,0,10,0">
+                    <!-- Placeholder -->
+                    <TextBlock x:Name="PlaceholderTextBlock" Text="Nhập từ khóa tìm kiếm..."
+                    VerticalAlignment="Center" Foreground="Gray"
+                    Margin="5,0,0,0" IsHitTestVisible="False"/>
+
+                    <!-- TextBox -->
+                    <TextBox x:Name="SearchTextBox"
+                      VerticalAlignment="Center"
+                       Text="{Binding NewTextSearch, UpdateSourceTrigger=PropertyChanged}"
+              
+                      TextChanged="SearchTextBox_TextChanged"/>
+                </Grid>
+                <Button Content="Tìm kiếm" Width="100"  Command="{Binding SearchCommand}"/>
+            </StackPanel>
+
+            <!-- DataGrid -->
+            <DataGrid x:Name="DataGrid" ItemsSource="{Binding PhanQuyens}" AutoGenerateColumns="False" IsReadOnly="True"
+ Grid.Row="1" SelectionMode="Single" Margin="0,0,0,10"
+           SelectedItem="{Binding RowSelectedItem}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding RowSelectedCommand}" 
+                        CommandParameter="{Binding RowSelectedItem}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding index}" Width="100"/>
+                    <DataGridTextColumn Header="Tên đăng nhập" Binding="{Binding NguoiDung.TenDn}" Width="200"/>
+                    <DataGridTextColumn Header="Họ Tên" Binding="{Binding NguoiDung.HoTen}" Width="200"/>
+                    <DataGridTextColumn Header="Thuộc Nhóm" Binding="{Binding Nhom.Ten}" Width="200"/>
+                    <DataGridTextColumn Header="Quyền" Binding="{Binding Quyen.TenQuyen}" Width="200"/>
+
+
+
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Action Buttons -->
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Grid.Row="4">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="2">
+                    <!-- Form Input -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+
+                        <StackPanel Orientation="Vertical" Margin="10">
+                            <TextBlock Text="Tài khoản:"/>
+
+                            <ComboBox x:Name="ChucVuComboBox" 
+                               Width="200" 
+                               Height="25" 
+                               VerticalAlignment="Center" 
+                               ItemsSource="{Binding NguoiDungs}" 
+                               SelectedItem="{Binding NguoiDungSelectedItem, Mode=TwoWay}" 
+         
+                               DisplayMemberPath="TenDn" >      
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding NguoiDungSelectedCommand}"
+                       CommandParameter="{Binding NguoiDungSelectedItem}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Margin="10">
+                            <TextBlock Text="Quyền:"/>
+
+                            <ComboBox x:Name="StatusComboBox" 
+           Width="200" 
+           Height="25" 
+           VerticalAlignment="Center" 
+           ItemsSource="{Binding Quyens}" 
+           SelectedItem="{Binding QuyenSelectedItem, Mode=TwoWay}" 
+         
+           DisplayMemberPath="TenQuyen" >
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding QuyenSelectedCommand}"
+                       CommandParameter="{Binding QuyenSelectedItem}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </ComboBox>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                        <Button Content="Cập nhập" Width="100" Margin="10" Command="{Binding EditItemCommand}"/>
+                        <Button Content="Thêm quyền" Width="150" Margin="10" Command="{Binding AddItemCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+                <!-- Action Buttons 2-->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="2">
+                    <!-- Form Input -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+
+                       
+                        <StackPanel Orientation="Vertical" Margin="10">
+                            <TextBlock Text="Nhóm:"/>
+
+                            <ComboBox x:Name="NhomComboBox" 
+                                Width="200" 
+                                Height="25" 
+                                VerticalAlignment="Center" 
+                                ItemsSource="{Binding Nhoms}" 
+                                SelectedItem="{Binding NhomSelectedItem, Mode=TwoWay}" 
+    
+                                DisplayMemberPath="Ten" >
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding NhomSelectedCommand}"
+            CommandParameter="{Binding NhomSelectedItem}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Margin="10">
+                            <TextBlock Text="Quyền của nhóm:"/>
+
+                            <ComboBox x:Name="QuyensComboBox" 
+                    Width="200" 
+                    Height="25" 
+                    VerticalAlignment="Center" 
+                    ItemsSource="{Binding QuyensOfNhom}" 
+                    SelectedItem="{Binding QuyenNhomSelectedItem, Mode=TwoWay}" 
+    
+                    DisplayMemberPath="TenQuyen" >
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding QuyenNhomSelectedCommand}"
+CommandParameter="{Binding QuyenNhomSelectedItem}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </ComboBox>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Width="290">
+
+                    
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+            
+        </Grid>
+    </Grid>
+</Window>
